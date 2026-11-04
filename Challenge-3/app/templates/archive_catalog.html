@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}ARCHIVE CATALOG - Classified Repository Index{% endblock %}
+
+{% block content %}
+<div class="catalog-page">
+    <div class="dashboard-header glass-panel">
+        <div class="dashboard-title-area">
+            <div class="terminal-badge">COLD STORAGE REPOSITORY</div>
+            <h1 class="dashboard-title">ARCHIVED CATALOG</h1>
+            <p class="dashboard-subtitle">Long-term preserved operational filings and formal security classifications.</p>
+        </div>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <span class="metric-label">CATALOG ENTRIES</span>
+                <span class="metric-value">{{ items|length }}</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">CLASSIFICATION TIER</span>
+                <span class="metric-value text-amber">RESTRICTED</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-section glass-panel">
+        <div class="results-header">
+            <h3 class="results-title">Preserved Filings Manifest</h3>
+            <span class="results-meta">Total Catalogued: {{ items|length }} records</span>
+        </div>
+
+        <div class="table-container">
+            <table class="records-table">
+                <thead>
+                    <tr>
+                        <th class="col-id">ARCHIVE SLOT</th>
+                        <th class="col-id">RECORD ID</th>
+                        <th class="col-title">RECORD TITLE</th>
+                        <th class="col-category">CLASSIFICATION</th>
+                        <th class="col-timestamp">ARCHIVED DATE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr class="record-row">
+                        <td class="col-id">
+                            <span class="record-id-badge">ARC-{{ item['archive_id'] }}</span>
+                        </td>
+                        <td class="col-id">
+                            <a href="{{ url_for('archive.record_detail', record_id=item['record_id']) }}" class="record-link">
+                                {{ item['record_id'] }}
+                            </a>
+                        </td>
+                        <td class="col-title">
+                            <span class="record-title-text">{{ item['title'] }}</span>
+                        </td>
+                        <td class="col-category">
+                            <span class="category-pill pill-classification">{{ item['classification'] }}</span>
+                        </td>
+                        <td class="col-timestamp">
+                            <span class="timestamp-text">{{ item['archived_at'] }}</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

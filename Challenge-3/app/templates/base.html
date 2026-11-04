@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ARCHIVE // 09 - Legacy Records System{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="theme-dark">
+    <div class="app-background-grid"></div>
+    <div class="app-layout">
+        <!-- Top Navigation Bar -->
+        <header class="app-header">
+            <div class="header-container">
+                <div class="brand-section">
+                    <div class="brand-logo-mark">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3"></path>
+                            <path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3"></path>
+                            <rect width="20" height="8" x="2" y="8" rx="1"></rect>
+                            <line x1="10" x2="14" y1="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-title">ARCHIVE // 09</span>
+                        <span class="brand-subtitle">CENTRAL RECORDS DIVISION</span>
+                    </div>
+                </div>
+
+                {% if session.get('user_id') %}
+                <nav class="app-nav">
+                    <a href="{{ url_for('archive.control') }}" class="nav-tab {% if request.endpoint == 'archive.control' %}active{% endif %}">
+                        Search
+                    </a>
+                    <a href="{{ url_for('archive.archive_catalog') }}" class="nav-tab {% if request.endpoint == 'archive.archive_catalog' %}active{% endif %}">
+                        Archive
+                    </a>
+                    <a href="{{ url_for('archive.system_events') }}" class="nav-tab {% if request.endpoint == 'archive.system_events' %}active{% endif %}">
+                        System Events
+                    </a>
+                    <a href="{{ url_for('archive.export_manifest') }}" class="nav-tab {% if request.endpoint == 'archive.export_manifest' %}active{% endif %}">
+                        Exports
+                    </a>
+                </nav>
+                {% endif %}
+
+                <div class="header-status-section">
+                    <div class="status-indicator">
+                        <span class="pulse-dot"></span>
+                        <span class="status-text">NODE 09-PRIMARY // ONLINE</span>
+                    </div>
+
+                    {% if session.get('user_id') %}
+                    <div class="user-profile-badge">
+                        <span class="user-role-tag">{{ session.get('role', 'ANALYST')|upper }}</span>
+                        <span class="user-name" id="user-display-name">{{ session.get('username') }}</span>
+                        <a href="{{ url_for('auth.logout') }}" class="btn-logout" id="logout-link" title="Terminate Session">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            <span>Disconnect</span>
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </header>
+
+        <!-- Flash Notifications -->
+        <div class="notification-container" id="notification-wrapper">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}" role="alert">
+                            <div class="alert-icon">
+                                {% if category == 'success' %}
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                {% elif category == 'danger' %}
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                                {% elif category == 'warning' %}
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                {% else %}
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                {% endif %}
+                            </div>
+                            <div class="alert-content">{{ message }}</div>
+                            <button class="alert-dismiss" onclick="this.parentElement.remove();">&times;</button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <!-- Main Body -->
+        <main class="app-main" id="main-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-container">
+                <div class="footer-left">
+                    <span>SECURITY CLASSIFICATION: OFFICIAL USE ONLY</span>
+                    <span class="footer-divider">•</span>
+                    <span>RESTRICTED ARCHIVAL SYSTEM</span>
+                </div>
+                <div class="footer-right">
+                    <span>LEGACY ARCHIVE CORE v2.6.4</span>
+                    <span class="footer-divider">•</span>
+                    <span>ALL QUERIES MONITORED</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

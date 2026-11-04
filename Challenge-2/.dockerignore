@@ -1,0 +1,53 @@
+# Git
+.git/
+.gitignore
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# Testing & Pytest cache
+.pytest_cache/
+tests/
+empty-dashboard/tests/
+
+# SQLite databases & runtime data
+*.db
+*.sqlite
+*.sqlite3
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+empty-dashboard/data/*.db
+empty-dashboard/data/*.sqlite
+empty-dashboard/data/*.sqlite3
+
+# Logs
+logs/
+*.log
+empty-dashboard/logs/
+
+# Organizer solutions and confidential test documentation
+ORGANIZER_SOLUTION.md
+ORGANIZER_TESTING.md
+empty-dashboard/ORGANIZER_SOLUTION.md
+empty-dashboard/ORGANIZER_TESTING.md
+
+# OS metadata
+.DS_Store
+Thumbs.db

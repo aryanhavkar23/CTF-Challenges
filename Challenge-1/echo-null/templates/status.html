@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECHO // NULL — Diagnostic Status</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="terminal-wrapper">
+        <main class="terminal-container">
+            <header class="terminal-top-bar">
+                <div class="terminal-title">SYS://NODE07/DIAGNOSTIC</div>
+                <div class="terminal-indicators">
+                    <span><span class="indicator-dot"></span>MODE: DIAG</span>
+                    <span>RESTRICTED</span>
+                </div>
+            </header>
+
+            <div class="ascii-divider">============================================================</div>
+
+            <section class="node-header">
+                <h1 class="node-title">ARCHIVE NODE 07</h1>
+                <div class="node-status">DIAGNOSTIC STATUS</div>
+            </section>
+
+            <div class="ascii-divider">============================================================</div>
+
+            <table class="diagnostic-table">
+                <tbody>
+                    <tr>
+                        <td class="label">INDEX:</td>
+                        <td class="val">INCOMPLETE</td>
+                    </tr>
+                    <tr>
+                        <td class="label">MIRROR:</td>
+                        <td class="val">AVAILABLE</td>
+                    </tr>
+                    <tr>
+                        <td class="label">LEGACY MODE:</td>
+                        <td class="val">ENABLED</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="ascii-divider">-------------------------------------------------------------</div>
+
+            <div class="panel-heading">ARCHIVE MIRROR:</div>
+            <div class="code-block">node07://mirror/sector-3</div>
+
+            <div class="ascii-divider">============================================================</div>
+
+            <div class="action-row">
+                <a href="/" class="terminal-btn">[ &lt; RETURN TO TERMINAL ]</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

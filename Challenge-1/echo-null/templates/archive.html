@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECHO // NULL — Archive Mirror</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="terminal-wrapper">
+        <main class="terminal-container">
+            <header class="terminal-top-bar">
+                <div class="terminal-title">SYS://NODE07/ARCHIVE_MIRROR</div>
+                <div class="terminal-indicators">
+                    {% if recovered %}
+                    <span><span class="indicator-dot"></span>STATUS: RESTORED</span>
+                    {% else %}
+                    <span><span class="indicator-dot error"></span>STATUS: FAULT</span>
+                    {% endif %}
+                    <span>ARCHIVE ENGINE</span>
+                </div>
+            </header>
+
+            {% if recovered %}
+            <div class="ascii-divider">============================================================</div>
+
+            <section class="node-header">
+                <h1 class="node-title">ARCHIVE RECOVERED</h1>
+                <div class="node-status recovered">STATUS: COMPLETE</div>
+            </section>
+
+            <div class="ascii-divider">============================================================</div>
+
+            <div class="code-block" style="font-size: 1.05rem; line-height: 1.8;">========================================
+ ARCHIVE RECOVERED
+========================================
+
+NODE: 07
+SECTOR: 3
+RECOVERY STATUS: COMPLETE
+
+MESSAGE:
+
+"To whoever is still listening..."
+
+The shutdown was never complete.
+
+The archive remained active.
+
+FLAG:
+
+{{ flag }}
+
+========================================</div>
+
+            <div class="flag-container">
+                <div class="flag-label">FLAG RECOVERED:</div>
+                <div class="flag-string">{{ flag }}</div>
+            </div>
+
+            <div class="ascii-divider">============================================================</div>
+
+            {% else %}
+            <div class="ascii-divider">============================================================</div>
+
+            <section class="node-header">
+                <h1 class="node-title">ARCHIVE ERROR</h1>
+                <div class="node-status error">STATUS: ACCESS DENIED</div>
+            </section>
+
+            <div class="ascii-divider">============================================================</div>
+
+            <div class="code-block" style="color: var(--accent-red); border-color: rgba(255,71,87,0.4);">========================================
+ ARCHIVE ERROR
+========================================
+
+Sector unavailable.
+
+========================================</div>
+
+            <div class="ascii-divider">============================================================</div>
+            {% endif %}
+
+            <div class="action-row">
+                <a href="/" class="terminal-btn">[ &lt; RETURN TO TERMINAL ]</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

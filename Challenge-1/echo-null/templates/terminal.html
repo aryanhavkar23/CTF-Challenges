@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECHO // NULL — Archive Node 07</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="terminal-wrapper">
+        <main class="terminal-container">
+            <header class="terminal-top-bar">
+                <div class="terminal-title">SYS://NODE07/TERMINAL</div>
+                <div class="terminal-indicators">
+                    <span><span class="indicator-dot degraded"></span>SYS: DEGRADED</span>
+                    <span>SIGNAL: 14.2 dB</span>
+                    <span>LINK: ACTIVE</span>
+                </div>
+            </header>
+
+            <div class="ascii-divider">-------------------------------------------------------------</div>
+
+            <section class="node-header">
+                <h1 class="node-title">ARCHIVE NODE 07</h1>
+                <div class="node-status">STATUS: DEGRADED</div>
+            </section>
+
+            <div class="ascii-divider">-------------------------------------------------------------</div>
+
+            <section class="system-panel degraded-border">
+                <div class="panel-heading">
+                    <span>[!]</span> SYSTEM MESSAGE
+                </div>
+                <div class="panel-body">
+                    <p>Legacy communication interface restored.</p>
+                </div>
+                <div class="meta-row">
+                    <div>LAST CONTACT: <span>UNKNOWN</span></div>
+                    <div>ARCHIVE INDEX: <span>PARTIAL</span></div>
+                </div>
+            </section>
+
+            <div class="ascii-divider">-------------------------------------------------------------</div>
+
+            {% block main_content %}
+            <section class="transmission-form-section">
+                <label for="message-input" class="form-label">&gt; TRANSMIT MESSAGE</label>
+                <form action="/transmit" method="POST" autocomplete="off">
+                    <div class="input-group">
+                        <span class="input-prefix">&gt;</span>
+                        <input type="text" 
+                               id="message-input" 
+                               name="message" 
+                               class="terminal-input" 
+                               placeholder="Enter transmission payload..." 
+                               required 
+                               autofocus>
+                        <button type="submit" class="terminal-btn">[ TRANSMIT ]</button>
+                    </div>
+                </form>
+            </section>
+            {% endblock %}
+
+            <div class="ascii-divider">-------------------------------------------------------------</div>
+
+            <section class="system-log-section">
+                <div class="log-heading">SYSTEM LOG</div>
+                <div class="log-stream">
+                    <div class="log-entry"><span class="log-time">[02:14:01]</span> node initialized</div>
+                    <div class="log-entry"><span class="log-time">[02:14:03]</span> archive index mounted</div>
+                    <div class="log-entry"><span class="log-time">[02:14:03]</span> legacy renderer enabled</div>
+                    <div class="log-entry active"><span class="log-time">[02:14:04]</span> awaiting transmission<span class="cursor"></span></div>
+                </div>
+            </section>
+
+            <div class="ascii-divider">-------------------------------------------------------------</div>
+        </main>
+    </div>
+</body>
+</html>

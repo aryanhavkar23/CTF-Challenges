@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}SYSTEM EVENTS - Operational Audit Feed{% endblock %}
+
+{% block content %}
+<div class="system-events-page">
+    <div class="dashboard-header glass-panel">
+        <div class="dashboard-title-area">
+            <div class="terminal-badge">DIAGNOSTIC AUDIT LOG</div>
+            <h1 class="dashboard-title">SYSTEM EVENTS</h1>
+            <p class="dashboard-subtitle">Automated event stream, backup markers, and integrity checkpoints.</p>
+        </div>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <span class="metric-label">LOGGED EVENTS</span>
+                <span class="metric-value">{{ events|length }}</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">LOG INTEGRITY</span>
+                <span class="metric-value text-emerald">VERIFIED</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-section glass-panel">
+        <div class="results-header">
+            <h3 class="results-title">Operational Event Journal</h3>
+            <span class="results-meta">Most recent 50 recorded subsystem activities</span>
+        </div>
+
+        <div class="table-container">
+            <table class="records-table">
+                <thead>
+                    <tr>
+                        <th class="col-id">EVENT ID</th>
+                        <th class="col-category">EVENT TYPE</th>
+                        <th class="col-id">REFERENCE</th>
+                        <th class="col-title">LOG DETAILS</th>
+                        <th class="col-timestamp">TIMESTAMP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ev in events %}
+                    <tr class="record-row">
+                        <td class="col-id">
+                            <span class="record-id-badge">EV-{{ ev['event_id'] }}</span>
+                        </td>
+                        <td class="col-category">
+                            <span class="category-pill pill-telemetry">{{ ev['event_type'] }}</span>
+                        </td>
+                        <td class="col-id">
+                            <code>{{ ev['reference'] or '-' }}</code>
+                        </td>
+                        <td class="col-title">
+                            <span class="record-title-text">{{ ev['details'] }}</span>
+                        </td>
+                        <td class="col-timestamp">
+                            <span class="timestamp-text">{{ ev['timestamp'] }}</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
