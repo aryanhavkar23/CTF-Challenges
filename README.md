@@ -64,6 +64,16 @@ A web security challenge featuring authentication, archive functionality, databa
 
 \---
 
+### 05. CRM Security CTF
+
+A multi-stage CRM security challenge covering SQL Injection, NoSQL Injection, SSTI, simulated Command Injection, and simulated LDAP Injection.
+
+**Technologies:** Python, FastAPI, React, Vite, PostgreSQL
+
+[View Challenge 5](./Challenge-5/)
+
+\---
+
 
 
 \## 🛠️ Technologies
